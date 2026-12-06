@@ -56,6 +56,7 @@
   dict.set('Los cuatro clasificados comienzan con récord de 0–0. La tabla se actualiza con los resultados de las jornadas 6, 7 y 8.','The four qualifiers start with a 0–0 record. Standings update with results from weeks 6, 7, and 8.');
   dict.set('Jornadas 6, 7 y 8','Weeks 6, 7, and 8');
   dict.set('Juegos pendientes','Pending Games');
+  dict.set('6:00–10:00 p. m.','6:00–10:00 PM');
   function translate(s){
     const trimmed=s.trim();
     let result=dict.get(trimmed);
