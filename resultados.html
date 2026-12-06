@@ -3,6 +3,7 @@
 .teamline{display:flex;align-items:center;gap:10px}.mini-logo{width:38px;height:38px;object-fit:contain}.calendar-placeholder{border:2px dashed #a9b4c5;border-radius:18px;padding:28px;background:#fff;text-align:center;margin-bottom:24px}.calendar-placeholder strong{display:block;font-size:22px;color:#0d2d55;margin-bottom:6px}.tag{font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;background:#e9eef6;color:#344054}.tag.official{background:#dbeafe;color:#164e9a}.empty{padding:28px;text-align:center;color:#667085}.field{color:#f3c24f;font-weight:800}.menu-toggle{display:none;background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:9px;font-size:24px;padding:5px 10px;cursor:pointer}@media(max-width:760px){.nav{position:relative;align-items:center}.menu-toggle{display:block}.nav nav{display:none;position:absolute;top:100%;right:16px;left:16px;background:#071427;border:1px solid #ffffff22;border-radius:12px;padding:10px;box-shadow:0 12px 28px #0005;z-index:20}.nav.menu-open nav{display:flex;flex-direction:column;gap:0}.nav nav a{padding:12px 10px;border-bottom:1px solid #ffffff18;font-size:16px}.nav nav a:last-child{border-bottom:0}}.standings-ties{background:#fff4db;border:1px solid #f1d596;border-radius:12px;padding:14px;color:#684c0b;line-height:1.5}.standings-ties[hidden]{display:none}.position{font-weight:900;white-space:nowrap}
 .series-head{flex-wrap:wrap;gap:10px 16px;align-items:center}.series-date{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}.round-label{display:inline-block;padding:4px 9px;border:1px solid #f3c24f66;border-radius:7px;color:#f3c24f;font-size:14px;font-weight:900;line-height:1.2}
 .score-name{display:flex;flex-direction:column;min-width:0;line-height:1.25}.team-role{display:block;font-size:11px;font-weight:700;color:#667085;margin-top:3px}
+.standings-ties{margin-top:14px}
 .round-one{border-top:2px solid #dbe3ee}
 [id="pending-round-one"][hidden]{display:none}
 </style><link rel="stylesheet" href="navigation.css"><script src="navigation.js" defer></script></head><body><header class="site-header"><div class="site-nav"><a class="site-brand" href="index.html" aria-label="La Chapa Cubana — Home"><img src="https://drive.google.com/thumbnail?id=1ET58pvMTyD2m4tdaB0bdSCX0FVd7vZmN&sz=w120" alt="La Chapa"><div>LA CHAPA <span>CUBANA</span></div></a><nav id="site-menu" class="site-menu" aria-label="Menú principal"><a href="index.html">Home</a><a href="resultados.html">Resultados / Calendario</a><a href="finanzas.html">Finanzas</a></nav><button class="site-menu-toggle" type="button" aria-label="Abrir menú" aria-controls="site-menu" aria-expanded="false">☰</button></div></header>
@@ -13,13 +14,20 @@
   <h3>Clasificación de la Ronda 2</h3>
   <p class="sub">Los cuatro clasificados comienzan con récord de 0–0. La tabla se actualiza con los resultados de las jornadas 6, 7 y 8.</p>
   <div class="tablebox"><table aria-label="Clasificación de la Ronda 2"><thead><tr><th scope="col">Pos.</th><th>Equipo</th><th>JJ</th><th>G</th><th>P</th><th>RF</th><th>RC</th><th>DIF</th><th>PCT</th></tr></thead><tbody id="round-two-standings"><tr><td colspan="9">Cargando Google Sheet…</td></tr></tbody></table></div>
+  <div class="standings-ties">
+    <strong>En caso de Empate</strong>
+    <ul aria-label="En caso de Empate" style="list-style:none;padding:0;margin:6px 0 0">
+      <li>1 - Juego directo entre los equipos empatados</li>
+      <li>2- Diferencial de carreras entre los equipos empatados (no incluye juegos contra equipos q estén fuera del empate )</li>
+      <li>3 - Menos carreras permitidas entre los equipos empatados ( no incluye juegos contra equipos fuera del empate )</li>
+    </ul>
+  </div>
   <h3>Jornadas 6, 7 y 8</h3>
   <div class="schedule" id="round-two-games"><div class="empty">Cargando resultados…</div></div>
 </div></section>
 <section class="round-one" aria-labelledby="round-one-title"><div class="wrap">
   <h2 class="title" id="round-one-title">Ronda 1</h2>
   <h3>Clasificación de la Ronda 1</h3>
-  <p class="sub">Clasificación: 1. Porcentaje de victorias (PCT) · 2. En empate, serie directa ganada 2–0 · 3. Diferencial general de carreras · 4. Menos carreras permitidas.</p>
   <div class="tablebox"><table aria-label="Clasificación de la Ronda 1"><thead><tr><th scope="col">Pos.</th><th>Equipo</th><th>JJ</th><th>G</th><th>P</th><th>RF</th><th>RC</th><th>DIF</th><th>PCT</th></tr></thead><tbody id="standings"><tr><td colspan="9">Cargando Google Sheet…</td></tr></tbody></table></div>
   <h3>Calendario / Resultados</h3>
   <div class="schedule" id="played"><div class="empty">Cargando resultados…</div></div>
