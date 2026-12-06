@@ -50,9 +50,11 @@ const fallback=Object.entries(POSTERS).map(([round,p],order)=>({...p,round:Numbe
 const promo=document.getElementById('opening-match-promo');
 const img=promo.querySelector('img'),link=promo.querySelector('a');
 const caption=document.getElementById('weekly-poster-caption');
+const roundMural=document.getElementById('round-mural');
 let calendar=fallback;
 function refresh(){
  const today=localDate();
+ roundMural.hidden=today>='2026-12-14';
  if(today<'2026-10-17'){
   promo.hidden=false;img.setAttribute('src','assets/estelares-sharks-opening.svg');
   img.setAttribute('alt','Estelares vs Sharks · 16 octubre · Babe Ruth. Ver calendario.');

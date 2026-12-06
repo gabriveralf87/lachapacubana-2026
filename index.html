@@ -72,10 +72,49 @@ footer{font-size:18px}
 @media(max-width:600px){.match-promo{padding:30px 16px 34px}.promo-matchup{gap:10px}.promo-team img{width:95px;height:95px}.promo-team span{font-size:clamp(22px,6vw,32px)}.promo-vs{font-size:22px}.match-promo .promo-kicker{font-size:15px}.promo-details{font-size:26px}}
 .match-promo.match-promo-art{padding:0;background:#071427;border-bottom:6px solid #d9272e}.promo-poster-link{display:block}.promo-poster{display:block;width:100%;height:auto}.promo-poster-link:focus-visible{outline:4px solid #f3c24f;outline-offset:-4px}
 .weekly-poster-caption{margin:0;padding:12px 20px;background:#071427;color:#fff;font-size:18px;line-height:1.4;text-align:center;font-weight:800}.weekly-poster-caption[hidden]{display:none}
+
+.round-opening{padding:0;background:#071427;color:#fff;text-align:center}
+.round-opening-header{padding:20px 16px}
+.round-opening-header h2{font-size:clamp(24px,4vw,42px);margin:0;text-transform:uppercase}
+.round-opening-header p{color:#f3c24f;margin:4px 0 0;font-weight:700}
+.round-mural{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center}
+.round-mural[hidden]{display:none}
+.round-match{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:836/941;min-width:0;padding:16px;background-color:#101827;background-image:linear-gradient(0deg,#050912 0%,#050912e8 13%,transparent 50%),url('assets/segunda-ronda.webp');background-size:100% 100%,200% 100%;background-repeat:no-repeat;text-shadow:0 2px 6px #000;color:#fff}
+.round-match:first-child{background-position:center,left center;border-right:2px solid #f3c24f}
+.round-match:last-child{background-position:center,right center}
+.round-match time{color:#f3c24f;font-weight:900;font-size:clamp(13px,1.8vw,25px);letter-spacing:.04em;text-transform:uppercase}
+.round-match h3{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(22px,3.6vw,58px);font-weight:900;text-transform:uppercase;line-height:1.05;margin:6px 0}
+.round-match h3 span{color:#f3c24f;font-size:.65em}
+.round-match p{margin:2px 0;font-size:clamp(13px,1.6vw,20px);font-weight:700}
+.round-calendar{grid-column:1/-1;justify-self:center;padding:12px 20px;color:#f3c24f;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){
+  .round-mural{grid-template-columns:1fr}
+  .round-match:first-child{border-right:0;border-bottom:2px solid #f3c24f}
+}
 </style><link rel="stylesheet" href="navigation.css"><script src="navigation.js" defer></script></head>
 <body>
 <header class="site-header"><div class="site-nav"><a class="site-brand" href="index.html" aria-label="La Chapa Cubana — Home"><img src="https://drive.google.com/thumbnail?id=1ET58pvMTyD2m4tdaB0bdSCX0FVd7vZmN&sz=w120" alt="La Chapa"><div>LA CHAPA <span>CUBANA</span></div></a><nav id="site-menu" class="site-menu" aria-label="Menú principal"><a href="index.html">Home</a><a href="resultados.html">Resultados / Calendario</a><a href="finanzas.html">Finanzas</a></nav><button class="site-menu-toggle" type="button" aria-label="Abrir menú" aria-controls="site-menu" aria-expanded="false">☰</button></div></header>
 <main id="inicio">
+<section class="round-opening" aria-labelledby="round-opening-title">
+  <div class="round-opening-header">
+    <h2 id="round-opening-title">¡Empieza la segunda ronda!</h2>
+    <p>La primera ronda ya terminó.</p>
+  </div>
+  <div class="round-mural" id="round-mural">
+    <article class="round-match">
+      <time datetime="2026-12-11">Viernes 11 de diciembre</time>
+      <h3>Vikingos <span>vs</span> Estelares</h3>
+      <p>Palma Sola</p>
+    </article>
+    <article class="round-match">
+      <time datetime="2026-12-12">Sábado 12 de diciembre</time>
+      <h3>Pitbulls <span>vs</span> Sharks</h3>
+      <p>Palma Sola</p>
+    </article>
+    <a class="round-calendar" href="resultados.html">Ver resultados y calendario</a>
+  </div>
+</section>
+
 <section class="match-promo match-promo-art" id="opening-match-promo" aria-label="Estelares vs Sharks, 16 de octubre en Babe Ruth" hidden>
 <a class="promo-poster-link" href="resultados.html" aria-label="Ver calendario: Estelares vs Sharks, 16 de octubre en Babe Ruth">
 <img class="promo-poster" src="assets/estelares-sharks-opening.svg" width="1672" height="724" fetchpriority="high" alt="¡Arranca el torneo! Estelares vs Sharks. 16 octubre · Babe Ruth. Peloteros con bates entrando al terreno y tiburones beisbolistas listos para jugar. Ver calendario.">
