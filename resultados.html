@@ -3,11 +3,32 @@
 .teamline{display:flex;align-items:center;gap:10px}.mini-logo{width:38px;height:38px;object-fit:contain}.calendar-placeholder{border:2px dashed #a9b4c5;border-radius:18px;padding:28px;background:#fff;text-align:center;margin-bottom:24px}.calendar-placeholder strong{display:block;font-size:22px;color:#0d2d55;margin-bottom:6px}.tag{font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;background:#e9eef6;color:#344054}.tag.official{background:#dbeafe;color:#164e9a}.empty{padding:28px;text-align:center;color:#667085}.field{color:#f3c24f;font-weight:800}.menu-toggle{display:none;background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:9px;font-size:24px;padding:5px 10px;cursor:pointer}@media(max-width:760px){.nav{position:relative;align-items:center}.menu-toggle{display:block}.nav nav{display:none;position:absolute;top:100%;right:16px;left:16px;background:#071427;border:1px solid #ffffff22;border-radius:12px;padding:10px;box-shadow:0 12px 28px #0005;z-index:20}.nav.menu-open nav{display:flex;flex-direction:column;gap:0}.nav nav a{padding:12px 10px;border-bottom:1px solid #ffffff18;font-size:16px}.nav nav a:last-child{border-bottom:0}}.standings-ties{background:#fff4db;border:1px solid #f1d596;border-radius:12px;padding:14px;color:#684c0b;line-height:1.5}.standings-ties[hidden]{display:none}.position{font-weight:900;white-space:nowrap}
 .series-head{flex-wrap:wrap;gap:10px 16px;align-items:center}.series-date{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}.round-label{display:inline-block;padding:4px 9px;border:1px solid #f3c24f66;border-radius:7px;color:#f3c24f;font-size:14px;font-weight:900;line-height:1.2}
 .score-name{display:flex;flex-direction:column;min-width:0;line-height:1.25}.team-role{display:block;font-size:11px;font-weight:700;color:#667085;margin-top:3px}
+.round-one{border-top:2px solid #dbe3ee}
+[id="pending-round-one"][hidden]{display:none}
 </style><link rel="stylesheet" href="navigation.css"><script src="navigation.js" defer></script></head><body><header class="site-header"><div class="site-nav"><a class="site-brand" href="index.html" aria-label="La Chapa Cubana — Home"><img src="https://drive.google.com/thumbnail?id=1ET58pvMTyD2m4tdaB0bdSCX0FVd7vZmN&sz=w120" alt="La Chapa"><div>LA CHAPA <span>CUBANA</span></div></a><nav id="site-menu" class="site-menu" aria-label="Menú principal"><a href="index.html">Home</a><a href="resultados.html">Resultados / Calendario</a><a href="finanzas.html">Finanzas</a></nav><button class="site-menu-toggle" type="button" aria-label="Abrir menú" aria-controls="site-menu" aria-expanded="false">☰</button></div></header>
 <div class="hero"><div class="wrap"><h1>Resultados / Calendario</h1><p>Temporada 2026 · Sarasota–Bradenton</p></div></div>
-<section><div class="wrap"><h2 class="title">Tabla del Torneo</h2><p class="sub">Clasificación: 1. Porcentaje de victorias (PCT) · 2. En empate, serie directa ganada 2–0 · 3. Diferencial general de carreras · 4. Menos carreras permitidas.</p><div class="tablebox"><table><thead><tr><th scope="col">Pos.</th><th>Equipo</th><th>JJ</th><th>G</th><th>P</th><th>RF</th><th>RC</th><th>DIF</th><th>PCT</th></tr></thead><tbody id="standings"><tr><td colspan="9">Cargando Google Sheet…</td></tr></tbody></table></div></div></section>
-<section style="padding-top:0"><div class="wrap"><h2 class="title">Próximas Jornadas</h2><p class="sub">Este espacio se llenará automáticamente después del sorteo.</p><div class="calendar-placeholder"><strong>Calendario Oficial 2026</strong><span>Fecha · Equipos · Juego 1 · Juego 2 · Terreno · Árbitro</span></div><div class="schedule" id="upcoming"><div class="empty">Esperando los juegos oficiales en Google Sheet.</div></div></div></section>
-<section style="padding-top:0"><div class="wrap"><h2 class="title">Calendario / Resultados</h2><p class="sub">Cada jornada es un enfrentamiento de dos juegos consecutivos.</p><div class="schedule" id="played"><div class="empty">Cargando resultados…</div></div></div></section>
+<main>
+<section aria-labelledby="round-two-title"><div class="wrap">
+  <h2 class="title" id="round-two-title">Ronda 2</h2>
+  <h3>Clasificación de la Ronda 2</h3>
+  <p class="sub">Los cuatro clasificados comienzan con récord de 0–0. La tabla se actualiza con los resultados de las jornadas 6, 7 y 8.</p>
+  <div class="tablebox"><table aria-label="Clasificación de la Ronda 2"><thead><tr><th scope="col">Pos.</th><th>Equipo</th><th>JJ</th><th>G</th><th>P</th><th>RF</th><th>RC</th><th>DIF</th><th>PCT</th></tr></thead><tbody id="round-two-standings"><tr><td colspan="9">Cargando Google Sheet…</td></tr></tbody></table></div>
+  <h3>Jornadas 6, 7 y 8</h3>
+  <div class="schedule" id="round-two-games"><div class="empty">Cargando resultados…</div></div>
+</div></section>
+<section class="round-one" aria-labelledby="round-one-title"><div class="wrap">
+  <h2 class="title" id="round-one-title">Ronda 1</h2>
+  <h3>Clasificación de la Ronda 1</h3>
+  <p class="sub">Clasificación: 1. Porcentaje de victorias (PCT) · 2. En empate, serie directa ganada 2–0 · 3. Diferencial general de carreras · 4. Menos carreras permitidas.</p>
+  <div class="tablebox"><table aria-label="Clasificación de la Ronda 1"><thead><tr><th scope="col">Pos.</th><th>Equipo</th><th>JJ</th><th>G</th><th>P</th><th>RF</th><th>RC</th><th>DIF</th><th>PCT</th></tr></thead><tbody id="standings"><tr><td colspan="9">Cargando Google Sheet…</td></tr></tbody></table></div>
+  <h3>Calendario / Resultados</h3>
+  <div class="schedule" id="played"><div class="empty">Cargando resultados…</div></div>
+  <div id="pending-round-one" hidden>
+    <h3>Juegos pendientes</h3>
+    <div class="schedule" id="upcoming"></div>
+  </div>
+</div></section>
+</main>
 <script>
 const SHEET_ID='1kuIwlCn_TmhdhG2Jv3Icc4I9IESxWwha4PZC-g171dI';
 const LOGOS={
@@ -75,14 +96,18 @@ function groupSeries(rs){
  return [...grouped.values()].flat();
 }
 function official(r){return String(r[1]).toLowerCase().includes('oficial')||String(r[1]).toLowerCase().includes('torneo')}
-function rankTeams(rs){
+function jornada(r){
+ const match=String(r.round??'').match(/^(?:jornada\s+)?(\d+)$/i);
+ return match?Number(match[1]):0;
+}
+function rankTeams(rs,teams=TEAMS){
  const games=rs.filter(r=>official(r)&&played(r)&&Number.isFinite(+r[3])&&Number.isFinite(+r[5]));
- const stats=Object.fromEntries(TEAMS.map(t=>[t,{jj:0,g:0,p:0,rf:0,rc:0}]));
+ const stats=Object.fromEntries(teams.map(t=>[t,{jj:0,g:0,p:0,rf:0,rc:0}]));
  games.forEach(r=>{const a=stats[clean(r[2])],b=stats[clean(r[4])];if(!a||!b)return;const av=+r[3],bh=+r[5];a.jj++;b.jj++;a.rf+=av;a.rc+=bh;b.rf+=bh;b.rc+=av;if(av>bh){a.g++;b.p++}else if(bh>av){b.g++;a.p++}});
  // PCT se compara como fracción para evitar errores de redondeo.
  const comparePct=(a,b)=>{const x=stats[a],y=stats[b];if(!x.jj)return y.jj?1:0;if(!y.jj)return -1;return y.g*x.jj-x.g*y.jj;};
  const groups=[];
- for(const team of [...TEAMS].sort(comparePct)){
+ for(const team of [...teams].sort(comparePct)){
   const last=groups[groups.length-1];
   if(last&&comparePct(team,last[0])===0)last.push(team);
   else groups.push([team]);
@@ -112,24 +137,46 @@ function rankTeams(rs){
  ordered.forEach((x,i)=>{x.position=i>0&&x.tieKey===ordered[i-1].tieKey?ordered[i-1].position:i+1;x.pending=ordered.some((y,j)=>j!==i&&y.tieKey===x.tieKey)});
  return ordered;
 }
-function standings(rs){
- const ranked=rankTeams(rs);
- document.getElementById('standings').innerHTML=ranked.map(x=>{const t=x.team,pct=x.jj?(x.g/x.jj).toFixed(3).replace(/^0/,''):'.000';return '<tr><td class="position"'+(x.pending?' title="Empate pendiente de resolución"':'')+'>'+x.position+(x.pending?' =':'')+'</td><td><div class="teamline"><img class="mini-logo" src="'+logo(t)+'" alt=""><b>'+esc(t)+'</b></div></td><td>'+x.jj+'</td><td>'+x.g+'</td><td>'+x.p+'</td><td>'+x.rf+'</td><td>'+x.rc+'</td><td>'+(x.rf-x.rc)+'</td><td>'+pct+'</td></tr>'}).join('');
+function standings(ranked,target){
+ document.getElementById(target).innerHTML=ranked.map(x=>{const t=x.team,pct=x.jj?(x.g/x.jj).toFixed(3).replace(/^0/,''):'.000';return '<tr><td class="position"'+(x.pending?' title="Empate pendiente de resolución"':'')+'>'+x.position+(x.pending?' =':'')+'</td><td><div class="teamline"><img class="mini-logo" src="'+logo(t)+'" alt=""><b>'+esc(t)+'</b></div></td><td>'+x.jj+'</td><td>'+x.g+'</td><td>'+x.p+'</td><td>'+x.rf+'</td><td>'+x.rc+'</td><td>'+(x.rf-x.rc)+'</td><td>'+pct+'</td></tr>'}).join('');
 
 }
-function cards(rs,target,wantPlayed){
- const groups=groupSeries(rs).filter(g=>g.some(r=>played(r)||postponed(r))===wantPlayed);
- groups.sort((a,b)=>wantPlayed?seriesDate(b[0])-seriesDate(a[0]):seriesDate(a[0])-seriesDate(b[0]));
- document.getElementById(target).innerHTML=groups.length?groups.map(g=>{let r=g[0],r2=g[1],a=clean(r[2]),b=clean(r[4]);let typ=official(r)?'Oficial':'Amistoso';let games=g.map((x,k)=>{let va=clean(x[2]),ho=clean(x[4]),vs=+x[3],hs=+x[5],vwin=vs>hs,hwin=hs>vs;let board=played(x)?'<div class="scoreboard"><div class="score-row '+(vwin?'winner':hwin?'loser':'')+'"><span class="score-team"><img src="'+logo(va)+'" alt=""><span class="score-name">'+esc(va)+'<small class="team-role">Visitante</small></span></span><span class="score-num">'+esc(x[3])+'</span></div><div class="score-row '+(hwin?'winner':vwin?'loser':'')+'"><span class="score-team"><img src="'+logo(ho)+'" alt=""><span class="score-name">'+esc(ho)+'<small class="team-role">Home Club</small></span></span><span class="score-num">'+esc(x[5])+'</span></div></div>':'<div class="score">'+(postponed(x)?'Pospuesto':'Por jugar')+'</div>';return '<div class="game"><b>Juego '+(k+1)+'</b>'+board+'<div class="umpire"><strong>Árbitro:</strong> '+esc(x.umpire||'Por asignar')+'</div></div>'}).join('');if(g.length<2)games+='<div class="game"><b>Juego 2</b><div class="score">Por jugar</div></div>';return '<div class="series"><div class="series-head"><div class="series-date"><b>'+esc(fmtDate(r[0]))+'</b>'+(r.round?'<span class="round-label">'+esc(/^jornada\b/i.test(r.round)?r.round:'Jornada '+r.round)+'</span>':'')+'</div><span><span class="tag '+(official(r)?'official':'')+'">'+typ+'</span> &nbsp; <span class="field">'+esc(r[7]||'Terreno TBD')+'</span></span></div><div class="teams"><span class="teamline"><img class="mini-logo" src="'+logo(a)+'">'+esc(a)+' &nbsp; vs &nbsp; <img class="mini-logo" src="'+logo(b)+'">'+esc(b)+'</span></div><div class="games">'+games+'</div></div>'}).join(''):'<div class="empty">'+(wantPlayed?'Todavía no hay resultados.':'Los juegos aparecerán aquí cuando se añadan al Google Sheet.')+'</div>';
+function cards(rs,target,mode){
+ const groups=groupSeries(rs).filter(group=>
+  mode==='round-two'||group.some(r=>played(r)||postponed(r))===(mode==='played'));
+ if(mode==='round-two'){
+  groups.sort((a,b)=>jornada(a[0])-jornada(b[0])||seriesDate(a[0])-seriesDate(b[0]));
+ }else{
+  groups.sort((a,b)=>(seriesDate(a[0])-seriesDate(b[0]))*(mode==='played'?-1:1));
+ }
+ document.getElementById(target).innerHTML=groups.length?groups.map(g=>{let r=g[0],r2=g[1],a=clean(r[2]),b=clean(r[4]);let typ=official(r)?'Oficial':'Amistoso';let games=g.map((x,k)=>{let va=clean(x[2]),ho=clean(x[4]),vs=+x[3],hs=+x[5],vwin=vs>hs,hwin=hs>vs;let board=played(x)?'<div class="scoreboard"><div class="score-row '+(vwin?'winner':hwin?'loser':'')+'"><span class="score-team"><img src="'+logo(va)+'" alt=""><span class="score-name">'+esc(va)+'<small class="team-role">Visitante</small></span></span><span class="score-num">'+esc(x[3])+'</span></div><div class="score-row '+(hwin?'winner':vwin?'loser':'')+'"><span class="score-team"><img src="'+logo(ho)+'" alt=""><span class="score-name">'+esc(ho)+'<small class="team-role">Home Club</small></span></span><span class="score-num">'+esc(x[5])+'</span></div></div>':'<div class="score">'+(postponed(x)?'Pospuesto':'Por jugar')+'</div>';return '<div class="game"><b>Juego '+(k+1)+'</b>'+board+'<div class="umpire"><strong>Árbitro:</strong> '+esc(x.umpire||'Por asignar')+'</div></div>'}).join('');if(g.length<2)games+='<div class="game"><b>Juego 2</b><div class="score">Por jugar</div></div>';return '<div class="series"><div class="series-head"><div class="series-date"><b>'+esc(fmtDate(r[0]))+'</b>'+(r.round?'<span class="round-label">'+esc(/^jornada\b/i.test(r.round)?r.round:'Jornada '+r.round)+'</span>':'')+'</div><span><span class="tag '+(official(r)?'official':'')+'">'+typ+'</span> &nbsp; <span class="field">'+esc(r[7]||'Terreno TBD')+'</span></span></div><div class="teams"><span class="teamline"><img class="mini-logo" src="'+logo(a)+'">'+esc(a)+' &nbsp; vs &nbsp; <img class="mini-logo" src="'+logo(b)+'">'+esc(b)+'</span></div><div class="games">'+games+'</div></div>'}).join(''):'<div class="empty">'+(mode==='played'?'Todavía no hay resultados.':'Los juegos aparecerán aquí cuando se añadan al Google Sheet.')+'</div>';
+ return groups.length;
 }
 let refreshingResults=false,resultsLoaded=false;
 async function refreshResults(){
  if(refreshingResults)return;
  refreshingResults=true;
  try{
-  const rs=await rows();standings(rs);cards(rs,'upcoming',false);cards(rs,'played',true);resultsLoaded=true;
+  const rs=await rows();
+  const firstRound=rs.filter(r=>jornada(r)<=5);
+  const secondRound=rs.filter(r=>official(r)&&jornada(r)>=6&&jornada(r)<=8);
+  const firstStandings=rankTeams(firstRound);
+  const qualifiers=firstStandings.slice(0,4).map(row=>row.team);
+  standings(firstStandings,'standings');
+  standings(rankTeams(secondRound,qualifiers),'round-two-standings');
+  cards(secondRound,'round-two-games','round-two');
+  cards(firstRound,'played','played');
+  document.getElementById('pending-round-one').hidden=!cards(firstRound,'upcoming','upcoming');
+  resultsLoaded=true;
  }catch{
-  if(!resultsLoaded){document.getElementById('standings').innerHTML='<tr><td colspan="9">No se pudo leer el Google Sheet.</td></tr>';document.getElementById('upcoming').innerHTML='<div class="empty">Google Sheet no está disponible públicamente.</div>'}
+  if(!resultsLoaded){
+   for(const id of ['standings','round-two-standings']){
+    document.getElementById(id).innerHTML='<tr><td colspan="9">No se pudo leer el Google Sheet.</td></tr>';
+   }
+   for(const id of ['played','round-two-games']){
+    document.getElementById(id).innerHTML='<div class="empty">Google Sheet no está disponible públicamente.</div>';
+   }
+  }
  }finally{refreshingResults=false}
 }
 refreshResults();

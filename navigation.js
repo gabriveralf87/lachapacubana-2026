@@ -49,6 +49,13 @@
   dict.set('Viernes 11 de diciembre','Friday, December 11');
   dict.set('Sábado 12 de diciembre','Saturday, December 12');
   dict.set('Ver resultados y calendario','View results and schedule');
+  dict.set('Ronda 1','Round 1');
+  dict.set('Ronda 2','Round 2');
+  dict.set('Clasificación de la Ronda 1','Round 1 Standings');
+  dict.set('Clasificación de la Ronda 2','Round 2 Standings');
+  dict.set('Los cuatro clasificados comienzan con récord de 0–0. La tabla se actualiza con los resultados de las jornadas 6, 7 y 8.','The four qualifiers start with a 0–0 record. Standings update with results from weeks 6, 7, and 8.');
+  dict.set('Jornadas 6, 7 y 8','Weeks 6, 7, and 8');
+  dict.set('Juegos pendientes','Pending Games');
   function translate(s){
     const trimmed=s.trim();
     let result=dict.get(trimmed);
