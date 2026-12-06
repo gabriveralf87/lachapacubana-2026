@@ -81,10 +81,10 @@ footer{font-size:18px}
 .round-mural[hidden]{display:none}
 .round-match{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:836/941;min-width:0;padding:16px;background-color:#101827;background-image:linear-gradient(0deg,#050912 0%,#050912e8 13%,transparent 50%),url('assets/segunda-ronda.webp');background-size:100% 100%,200% 100%;background-repeat:no-repeat;text-shadow:0 2px 6px #000;color:#fff}
 .round-match:first-child{background-position:center,left center;border-right:2px solid #f3c24f}
-.round-match:last-child{background-position:center,right center}
+.round-match-saturday{background-position:center,right center}
 .round-match time{color:#f3c24f;font-weight:900;font-size:clamp(13px,1.8vw,25px);letter-spacing:.04em;text-transform:uppercase}
-.round-match h3{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(22px,3.6vw,58px);font-weight:900;text-transform:uppercase;line-height:1.05;margin:6px 0}
-.round-match h3 span{color:#f3c24f;font-size:.65em}
+.round-match h3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(12px,2vw,30px);font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(17px,3.15vw,50px);font-weight:900;text-transform:uppercase;line-height:1.1;margin:10px 0;letter-spacing:.035em}
+.round-match .round-versus{color:#f3c24f;font-size:.65em}
 .round-match p{margin:2px 0;font-size:clamp(13px,1.6vw,20px);font-weight:700}
 .round-calendar{grid-column:1/-1;justify-self:center;padding:12px 20px;color:#f3c24f;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){
@@ -103,12 +103,12 @@ footer{font-size:18px}
   <div class="round-mural" id="round-mural">
     <article class="round-match">
       <time datetime="2026-12-11">Viernes 11 de diciembre</time>
-      <h3>Vikingos <span>vs</span> Estelares</h3>
+      <h3><span>Vikingos</span> <span class="round-versus">vs</span> <span>Estelares</span></h3>
       <p>Palma Sola</p>
     </article>
-    <article class="round-match">
+    <article class="round-match round-match-saturday">
       <time datetime="2026-12-12">Sábado 12 de diciembre</time>
-      <h3>Pitbulls <span>vs</span> Sharks</h3>
+      <h3><span>Pitbulls</span> <span class="round-versus">vs</span> <span>Sharks</span></h3>
       <p>Palma Sola</p>
     </article>
     <a class="round-calendar" href="resultados.html">Ver resultados y calendario</a>
