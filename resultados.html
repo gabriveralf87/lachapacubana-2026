@@ -16,11 +16,15 @@
   <div class="tablebox"><table aria-label="Clasificación de la Ronda 2"><thead><tr><th scope="col">Pos.</th><th>Equipo</th><th>JJ</th><th>G</th><th>P</th><th>RF</th><th>RC</th><th>DIF</th><th>PCT</th></tr></thead><tbody id="round-two-standings"><tr><td colspan="9">Cargando Google Sheet…</td></tr></tbody></table></div>
   <div class="standings-ties">
     <strong>En caso de Empate</strong>
-    <ul aria-label="En caso de Empate" style="list-style:none;padding:0;margin:6px 0 0">
-      <li>1 - Juego directo entre los equipos empatados</li>
-      <li>2- Diferencial de carreras entre los equipos empatados (no incluye juegos contra equipos q estén fuera del empate )</li>
-      <li>3 - Menos carreras permitidas entre los equipos empatados ( no incluye juegos contra equipos fuera del empate )</li>
-    </ul>
+    <p>La clasificación se ordena por porcentaje de victorias en la Ronda 2. Si dos o más equipos terminan empatados, se aplican estos criterios:</p>
+    <ol>
+      <li>Juego directo: mejor porcentaje de victorias en los juegos disputados entre los equipos empatados.</li>
+      <li>Diferencial de carreras: mayor diferencia entre las carreras anotadas y las permitidas en esos mismos juegos.</li>
+      <li>Carreras permitidas: menor cantidad de carreras permitidas en esos mismos juegos.</li>
+    </ol>
+    <p>Solo se cuentan los juegos oficiales completados de la Ronda 2 entre los equipos empatados. Si un criterio separa a uno o más equipos, se conservan las posiciones ya definidas y se vuelve al juego directo entre los que sigan empatados.</p>
+    <p>Si el empate persiste y define un cupo a la final, se jugará un desempate en el terreno si el calendario lo permite. Si no puede disputarse, tendrá prioridad el equipo mejor ubicado al cierre de la Ronda 1. Si también comparten esa posición, se resolverá mediante un sorteo público.</p>
+    <p>La tabla es provisional mientras haya juegos pendientes. Los desempates por un cupo que requieran una decisión de la liga se muestran como pendientes.</p>
   </div>
   <h3>Jornadas 6, 7 y 8</h3>
   <div class="schedule" id="round-two-games"><div class="empty">Cargando resultados…</div></div>
@@ -108,18 +112,68 @@ function jornada(r){
  const match=String(r.round??'').match(/^(?:jornada\s+)?(\d+)$/i);
  return match?Number(match[1]):0;
 }
-function rankTeams(rs,teams=TEAMS){
- const games=rs.filter(r=>official(r)&&played(r)&&Number.isFinite(+r[3])&&Number.isFinite(+r[5]));
- const stats=Object.fromEntries(teams.map(t=>[t,{jj:0,g:0,p:0,rf:0,rc:0}]));
- games.forEach(r=>{const a=stats[clean(r[2])],b=stats[clean(r[4])];if(!a||!b)return;const av=+r[3],bh=+r[5];a.jj++;b.jj++;a.rf+=av;a.rc+=bh;b.rf+=bh;b.rc+=av;if(av>bh){a.g++;b.p++}else if(bh>av){b.g++;a.p++}});
- // PCT se compara como fracción para evitar errores de redondeo.
- const comparePct=(a,b)=>{const x=stats[a],y=stats[b];if(!x.jj)return y.jj?1:0;if(!y.jj)return -1;return y.g*x.jj-x.g*y.jj;};
+function collectStats(games,teams){
+ const stats=Object.fromEntries(teams.map(team=>[team,{jj:0,g:0,p:0,rf:0,rc:0}]));
+ for(const game of games){
+  const away=clean(game[2]),home=clean(game[4]);
+  if(!Object.hasOwn(stats,away)||!Object.hasOwn(stats,home))continue;
+  const a=stats[away],b=stats[home],awayRuns=Number(game[3]),homeRuns=Number(game[5]);
+  a.jj++;b.jj++;
+  a.rf+=awayRuns;a.rc+=homeRuns;
+  b.rf+=homeRuns;b.rc+=awayRuns;
+  if(awayRuns>homeRuns){a.g++;b.p++}
+  else if(homeRuns>awayRuns){b.g++;a.p++}
+ }
+ return stats;
+}
+function compareWinPct(a,b){
+ return b.g*(a.jj||1)-a.g*(b.jj||1);
+}
+function sortIntoTies(teams,compare){
  const groups=[];
- for(const team of [...teams].sort(comparePct)){
+ for(const team of [...teams].sort(compare)){
   const last=groups[groups.length-1];
-  if(last&&comparePct(team,last[0])===0)last.push(team);
+  if(last&&compare(team,last[0])===0)last.push(team);
   else groups.push([team]);
  }
+ return groups;
+}
+function resolveRoundTwoTie(teams,games){
+ if(teams.length<2)return [teams];
+ const direct=collectStats(games,teams);
+ const criteria=[
+  (a,b)=>compareWinPct(direct[a],direct[b]),
+  (a,b)=>(direct[b].rf-direct[b].rc)-(direct[a].rf-direct[a].rc),
+  (a,b)=>direct[a].rc-direct[b].rc
+ ];
+ for(const compare of criteria){
+  const groups=sortIntoTies(teams,compare);
+  if(groups.length>1)return groups.flatMap(group=>resolveRoundTwoTie(group,games));
+ }
+ return [teams];
+}
+function rankRoundTwo(rs,teams){
+ const games=rs.filter(r=>official(r)&&played(r));
+ const stats=collectStats(games,teams);
+ const groups=sortIntoTies(teams,(a,b)=>compareWinPct(stats[a],stats[b]))
+  .flatMap(group=>resolveRoundTwoTie(group,games));
+ let position=1;
+ return groups.flatMap(group=>{
+  const entries=group.map(team=>({team,...stats[team],position,pending:group.length>1}));
+  position+=group.length;
+  return entries;
+ });
+}
+function rankTeams(rs){
+ const games=rs.filter(r=>official(r)&&played(r));
+ const stats=collectStats(games,TEAMS);
+ const comparePct=(a,b)=>{
+  const x=stats[a],y=stats[b];
+  if(!x.jj)return y.jj?1:0;
+  if(!y.jj)return -1;
+  return compareWinPct(x,y);
+ };
+ const groups=sortIntoTies(TEAMS,comparePct);
  const ordered=[];
  groups.forEach(tied=>{
   const sweep={};
@@ -171,7 +225,7 @@ async function refreshResults(){
   const firstStandings=rankTeams(firstRound);
   const qualifiers=firstStandings.slice(0,4).map(row=>row.team);
   standings(firstStandings,'standings');
-  standings(rankTeams(secondRound,qualifiers),'round-two-standings');
+  standings(rankRoundTwo(secondRound,qualifiers),'round-two-standings');
   cards(secondRound,'round-two-games','round-two');
   cards(firstRound,'played','played');
   document.getElementById('pending-round-one').hidden=!cards(firstRound,'upcoming','upcoming');

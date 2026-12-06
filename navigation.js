@@ -58,9 +58,13 @@
   dict.set('Juegos pendientes','Pending Games');
   dict.set('6:00–10:00 p. m.','6:00–10:00 PM');
   dict.set('En caso de Empate','Tiebreakers');
-  dict.set('1 - Juego directo entre los equipos empatados','1 - Head-to-head results between the tied teams');
-  dict.set('2- Diferencial de carreras entre los equipos empatados (no incluye juegos contra equipos q estén fuera del empate )','2- Run differential among the tied teams (excludes games against teams outside the tie)');
-  dict.set('3 - Menos carreras permitidas entre los equipos empatados ( no incluye juegos contra equipos fuera del empate )','3 - Fewest runs allowed among the tied teams (excludes games against teams outside the tie)');
+  dict.set("La clasificación se ordena por porcentaje de victorias en la Ronda 2. Si dos o más equipos terminan empatados, se aplican estos criterios:","Standings are ordered by Round 2 winning percentage. If two or more teams finish tied, these tiebreakers apply:");
+  dict.set("Juego directo: mejor porcentaje de victorias en los juegos disputados entre los equipos empatados.","Head-to-head: highest winning percentage in games among the tied teams.");
+  dict.set("Diferencial de carreras: mayor diferencia entre las carreras anotadas y las permitidas en esos mismos juegos.","Run differential: greatest difference between runs scored and allowed in those games.");
+  dict.set("Carreras permitidas: menor cantidad de carreras permitidas en esos mismos juegos.","Runs allowed: fewest runs allowed in those games.");
+  dict.set("Solo se cuentan los juegos oficiales completados de la Ronda 2 entre los equipos empatados. Si un criterio separa a uno o más equipos, se conservan las posiciones ya definidas y se vuelve al juego directo entre los que sigan empatados.","Only completed official Round 2 games among the tied teams count. If a criterion separates one or more teams, keep the places already settled and restart with head-to-head for the teams still tied.");
+  dict.set("Si el empate persiste y define un cupo a la final, se jugará un desempate en el terreno si el calendario lo permite. Si no puede disputarse, tendrá prioridad el equipo mejor ubicado al cierre de la Ronda 1. Si también comparten esa posición, se resolverá mediante un sorteo público.","If a tie still determines a finals berth, a playoff game will be played if the schedule allows. Otherwise, the higher Round 1 finisher advances. If those positions are also tied, a public draw decides.");
+  dict.set("La tabla es provisional mientras haya juegos pendientes. Los desempates por un cupo que requieran una decisión de la liga se muestran como pendientes.","Standings are provisional while games are pending. Ties for a finals berth that require a league decision are marked pending.");
   function translate(s){
     const trimmed=s.trim();
     let result=dict.get(trimmed);
